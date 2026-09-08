@@ -1,13 +1,19 @@
-name: New problem
+name: TPS verify
 
 on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'p*/**'
   workflow_dispatch:
     inputs:
-      count:
-        description: 'How many problems in this contest?'
+      problems:
+        description: 'Problem labels to verify'
 
 jobs:
   run:
-    uses: TNFSH-Programming-Contest/tps-actions/.github/workflows/new-problem.yml@main
+    uses: tobiichi3227/tps-actions/.github/workflows/tps-verify.yml@main
     with:
-      count: ${{ fromJson(github.event.inputs.count) }}
+      problems: ${{ github.event.inputs.problems }}
+      runs-on: 'self-hosted'
