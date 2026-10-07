@@ -1,5 +1,71 @@
 {
 	"correct.cpp": {
 		"verdict": "model_solution"
+	},
+	"alt_dp.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "s1": "correct", "s2": "correct", "s5": "correct", "nobrake": "correct", "n8": "correct", "s10": "correct"}
+	},
+	"bit.cpp": {
+		"verdict": "correct"
+	},
+	"segtree.cpp": {
+		"verdict": "correct"
+	},
+	"brute_dfs.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "s1": "correct", "n8": "correct"}
+	},
+	"sub_n8.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "s1": "correct", "n8": "correct"}
+	},
+	"dfs_memo.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "s1": "correct", "s2": "correct", "s5": "correct", "nobrake": "correct", "n8": "correct", "s10": "correct"}
+	},
+	"bottomup_nopre.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "s1": "correct", "s2": "correct", "s5": "correct", "nobrake": "correct", "n8": "correct", "s10": "correct"}
+	},
+	"sub_s1.cpp": {
+		"verdict": "incorrect",
+		"except": {"s1": "correct"}
+	},
+	"sub_s2.cpp": {
+		"verdict": "incorrect",
+		"except": {"s2": "correct"}
+	},
+	"sub_s5.cpp": {
+		"verdict": "incorrect",
+		"except": {"s1": "correct", "s2": "correct", "s5": "correct"}
+	},
+	"sub_nobrake.cpp": {
+		"verdict": "incorrect",
+		"except": {"s1": "correct", "s2": "correct", "s5": "correct", "nobrake": "correct"}
+	},
+	"sub_s10.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct", "s1": "correct", "s2": "correct", "s5": "correct", "s10": "correct", "n8": "correct"}
+	},
+	"wa_noend.cpp": {
+		"verdict": "incorrect",
+		"except": {"s1": "correct", "s2": "correct", "s5": "correct", "nobrake": "correct"}
+	},
+	"wa_first.cpp": {
+		"verdict": "incorrect",
+		"except": {"s1": "correct", "s2": "correct", "s5": "correct"}
+	},
+	"wa_swap.cpp": {
+		"verdict": "incorrect",
+		"except": {"s1": "correct", "s2": "correct", "s5": "correct"}
+	},
+	"wa_int32.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct", "s1": "correct", "s2": "correct", "n8": "correct"}
+	},
+	"wa_negmod.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct", "s1": "correct", "s2": "correct", "s5": "correct", "n8": "correct"}
 	}
 }

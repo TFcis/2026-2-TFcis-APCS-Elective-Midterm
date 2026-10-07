@@ -1,0 +1,28 @@
+# pA 解法 × 子任務 結果
+
+（括號為該子任務最大執行時間；`!!` 表示與 solutions.json 預期不符）
+
+| solution | samples | s1 | s2 | s5 | nobrake | n8 | s10 | mid | full |
+|---|---|---|---|---|---|---|---|---|---|
+| correct.cpp | AC (0.03s) | AC (0.08s) | AC (0.03s) | AC (0.03s) | AC (0.05s) | AC (0.07s) | AC (0.08s) | AC (0.11s) | AC (0.24s) |
+| alt_dp.cpp | AC (0.03s) | AC (0.09s) | AC (0.05s) | AC (0.05s) | AC (0.06s) | AC (0.04s) | AC (0.09s) | TLE (3.00s) | TLE (3.00s) |
+| bit.cpp | AC (0.02s) | AC (0.06s) | AC (0.03s) | AC (0.03s) | AC (0.05s) | AC (0.03s) | AC (0.06s) | AC (0.21s) | AC (0.59s) |
+| segtree.cpp | AC (0.04s) | AC (0.02s) | AC (0.02s) | AC (0.03s) | AC (0.03s) | AC (0.14s) | AC (0.05s) | TLE (1.06s) !! | TLE (3.00s) !! |
+| brute_dfs.cpp | AC (0.02s) | AC (0.05s) | TLE (3.00s) | TLE (3.00s) | TLE (3.00s) | AC (0.02s) | TLE (3.01s) | TLE (3.01s) | TLE (3.01s) |
+| sub_n8.cpp | AC (0.03s) | AC (0.02s) | TLE (3.00s) | TLE (3.00s) | TLE (3.00s) | AC (0.05s) | TLE (3.01s) | TLE (3.01s) | TLE (3.02s) |
+| dfs_memo.cpp | AC (0.02s) | AC (0.03s) | AC (0.03s) | AC (0.03s) | AC (0.07s) | AC (0.09s) | AC (0.06s) | TLE (3.00s) | TLE (3.00s) |
+| bottomup_nopre.cpp | AC (0.02s) | AC (0.03s) | AC (0.03s) | AC (0.03s) | AC (0.05s) | AC (0.03s) | AC (0.09s) | TLE (1.07s) | TLE (3.01s) |
+| sub_s1.cpp | WA (0.02s) | AC (0.07s) | WA (0.02s) | WA (0.07s) | WA (0.03s) | WA (0.02s) | WA (0.07s) | WA (0.07s) | WA (0.07s) |
+| sub_s2.cpp | WA (0.02s) | WA (0.08s) | AC (0.03s) | WA (0.03s) | WA (0.03s) | WA (0.04s) | WA (0.08s) | WA (0.08s) | WA (0.08s) |
+| sub_s5.cpp | WA (0.02s) | AC (0.04s) | AC (0.03s) | AC (0.03s) | WA (0.04s) | WA (0.02s) | WA (0.08s) | WA (0.08s) | WA (0.08s) |
+| sub_nobrake.cpp | WA (0.02s) | AC (0.02s) | AC (0.03s) | AC (0.12s) | AC (0.03s) | WA (0.03s) | WA (0.12s) | TLE/WA (1.08s) | TLE/WA (3.01s) |
+| sub_s10.cpp | AC (0.03s) | AC (0.03s) | AC (0.02s) | AC (0.02s) | WA (0.03s) | AC (0.05s) | AC (0.09s) | WA (0.10s) | WA (0.20s) |
+| wa_noend.cpp | WA (0.02s) | AC (0.02s) | AC (0.03s) | AC (0.07s) | AC (0.10s) | WA (0.03s) | WA (0.07s) | WA (0.11s) | WA (0.24s) |
+| wa_first.cpp | WA (0.02s) | AC (0.06s) | AC (0.02s) | AC (0.02s) | WA (0.03s) | WA (0.05s) | WA (0.06s) | WA (0.10s) | WA (0.24s) |
+| wa_swap.cpp | WA (0.02s) | AC (0.02s) | AC (0.04s) | AC (0.04s) | WA (0.03s) | WA (0.09s) | WA (0.04s) | WA (0.12s) | WA (0.24s) |
+| wa_int32.cpp | AC (0.02s) | AC (0.02s) | AC (0.08s) | WA (0.08s) | WA (0.06s) | AC (0.02s) | WA (0.08s) | WA (0.93s) | TLE/WA (3.00s) |
+| wa_negmod.cpp | AC (0.02s) | AC (0.03s) | AC (0.02s) | AC (0.04s) | WA (0.02s) | AC (0.10s) | WA (0.04s) | WA (0.11s) | WA (0.23s) |
+
+## 與預期不符
+- segtree.cpp @ mid：預期 correct，實際 TLE
+- segtree.cpp @ full：預期 correct，實際 TLE

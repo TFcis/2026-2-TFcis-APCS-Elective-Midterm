@@ -1,8 +1,119 @@
 # see https://github.com/ioi-2017/tps/blob/master/docs/README.md#gendata
-# TODO
+# gen 參數說明見 gen.cpp：fixed n s a b / rnd nlo nhi slo shi alo ahi blo bhi t / eq nlo nhi slo shi t / sb ... / sbtight ...
+
 @subtask samples
 manual example-1.in
+manual example-2.in
+manual example-3.in
 
+# s = 1
+@subtask s1
+gen	fixed 1 1 1 1
+gen	fixed 2 1 500 500
+gen	fixed 100000 1 500 500
+gen	fixed 99999 1 1 1
+gen	rnd 1 100000 1 1 1 500 1 500 1
+
+# s = a = b = 2
+@subtask s2
+gen	fixed 1 2 2 2
+gen	fixed 2 2 2 2
+gen	fixed 3 2 2 2
+gen	fixed 100000 2 2 2
+gen	fixed 99999 2 2 2
+gen	eq 1000 100000 2 2 1
+
+# s = a = b <= 5
+@subtask s5
+@include s2
+gen	fixed 100000 5 5 5
+gen	fixed 100000 3 3 3
+gen	fixed 100000 4 4 4
+gen	fixed 1 5 5 5
+gen	fixed 4 5 5 5
+gen	eq 1 100000 1 5 1
+gen	eq 90000 100000 3 5 2
+
+# n <= 1000, s <= b <= 200
+@subtask nobrake
+gen	fixed 1000 200 500 200
+gen	fixed 1000 200 1 200
+gen	fixed 1000 100 500 200
+gen	fixed 1000 50 3 200
+gen	fixed 1000 10 1 10
+gen	fixed 7 200 5 200
+gen	fixed 1 1 1 1
+gen	fixed 1000 1 500 200
+gen	sb 1 1000 1 200 1 500 200 1
+gen	sb 500 1000 1 100 1 20 200 2
+gen	sb 500 1000 1 20 50 500 200 3
+gen	sbtight 300 1000 5 198 1 500 200 1
+
+# n <= 8
+@subtask n8
+gen	fixed 8 500 500 1
+gen	fixed 8 500 1 1
+gen	fixed 8 8 8 1
+gen	fixed 8 3 2 1
+gen	fixed 8 4 3 2
+gen	fixed 5 2 1 1
+gen	fixed 1 500 500 500
+gen	fixed 8 500 3 2
+gen	rnd 1 8 1 500 1 500 1 500 1
+gen	rnd 1 8 1 500 1 500 1 500 2
+gen	rnd 1 8 1 500 1 5 1 5 3
+gen	rnd 6 8 1 500 1 5 1 5 4
+gen	rnd 6 8 1 8 1 8 1 8 5
+gen	rnd 6 8 4 8 1 4 1 4 6
+
+# s <= 10
+@subtask s10
+@include s1 s5
+gen	rnd 90000 100000 2 10 1 10 1 10 1
+gen	rnd 90000 100000 2 10 1 10 1 10 2
+gen	rnd 90000 100000 6 10 1 10 1 10 3
+gen	rnd 90000 100000 6 10 1 10 1 10 4
+gen	fixed 100000 10 10 10
+gen	fixed 100000 10 1 1
+gen	fixed 100000 10 10 1
+gen	fixed 100000 10 1 10
+gen	fixed 100000 10 500 500
+gen	rnd 1 100000 1 10 1 500 1 500 1
+gen	rnd 1 100000 1 10 1 500 1 500 2
+gen	fixed 10 10 10 5
+
+# s <= 200
+@subtask mid
+@include s10
+gen	fixed 100000 200 500 500
+gen	fixed 100000 150 500 500
+gen	fixed 100000 200 200 200
+gen	fixed 100000 100 500 500
+gen	fixed 100000 200 500 1
+gen	fixed 100000 200 1 500
+gen	rnd 90000 100000 11 200 100 500 100 500 1
+gen	rnd 90000 100000 11 200 100 500 100 500 2
+
+# 無額外限制
 @subtask full
-gen	20
-gen	30
+@include mid nobrake n8
+gen	fixed 100000 500 500 500
+gen	fixed 100000 500 100 100
+gen	fixed 100000 300 300 300
+gen	fixed 100000 500 1 500
+gen	fixed 100000 500 500 1
+gen	fixed 100000 499 500 500
+gen	fixed 100000 500 500 499
+gen	fixed 99999 500 500 500
+gen	fixed 500 500 500 500
+gen	fixed 1 500 500 500
+gen	fixed 250 500 500 500
+gen	fixed 100000 400 500 500
+gen	fixed 100000 500 250 250
+gen	rnd 90000 100000 400 500 300 500 300 500 1
+gen	rnd 90000 100000 400 500 300 500 300 500 2
+gen	rnd 90000 100000 400 500 300 500 300 500 3
+gen	rnd 90000 100000 400 500 300 500 300 500 4
+gen	rnd 1 100000 1 500 1 500 1 500 1
+gen	rnd 1 100000 1 500 1 500 1 500 2
+gen	rnd 1 100000 1 500 1 500 1 500 3
