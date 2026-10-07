@@ -1,5 +1,103 @@
 {
 	"correct.cpp": {
 		"verdict": "model_solution"
+	},
+	"alt_brute.cpp": {
+		"verdict": "time_limit",
+		"except": {
+			"samples": "correct",
+			"k2n100": "correct",
+			"n1000": "correct"
+		}
+	},
+	"sub_k2n100.cpp": {
+		"verdict": "incorrect",
+		"except": {
+			"k2n100": "correct"
+		}
+	},
+	"sub_k8.cpp": {
+		"verdict": "time_limit",
+		"except": {
+			"samples": "correct",
+			"k2n100": "correct",
+			"k8": "correct",
+			"n1000": "correct"
+		}
+	},
+	"sub_novoid.cpp": {
+		"verdict": "incorrect",
+		"except": {
+			"novoid": "correct"
+		}
+	},
+	"sub_n1000.cpp": {
+		"verdict": "time_limit",
+		"except": {
+			"samples": "correct",
+			"k2n100": "correct",
+			"n1000": "correct"
+		}
+	},
+	"tle_layout.cpp": {
+		"verdict": "correct"
+	},
+	"wa_void_skip.cpp": {
+		"verdict": "incorrect",
+		"except": {
+			"novoid": "correct"
+		}
+	},
+	"wa_third.cpp": {
+		"verdict": "incorrect"
+	},
+	"wa_regtie.cpp": {
+		"verdict": "incorrect"
+	},
+	"wa_scoretie.cpp": {
+		"verdict": "incorrect"
+	},
+	"wa_total_third.cpp": {
+		"verdict": "incorrect"
+	},
+	"wa_most.cpp": {
+		"verdict": "incorrect"
+	},
+	"wa_minm.cpp": {
+		"verdict": "incorrect",
+		"except": {
+			"samples": "correct"
+		}
+	},
+	"wa_maxscore.cpp": {
+		"verdict": "incorrect",
+		"except": {
+			"samples": "correct"
+		}
+	},
+	"wa_droplast.cpp": {
+		"verdict": "incorrect",
+		"except": {
+			"samples": "correct"
+		}
+	},
+	"wa_divisor.cpp": {
+		"verdict": "incorrect",
+		"except": {
+			"samples": "correct"
+		}
+	},
+	"wa_mergelast.cpp": {
+		"verdict": "incorrect",
+		"except": {
+			"samples": "correct"
+		}
+	},
+	"wa_randm.cpp": {
+		"verdict": "incorrect",
+		"except": {
+			"samples": "correct",
+			"k2n100": "correct"
+		}
 	}
 }
