@@ -1,5 +1,87 @@
 {
 	"correct.cpp": {
 		"verdict": "model_solution"
+	},
+	"alt_heap.cpp": {
+		"verdict": "correct"
+	},
+	"brute_bfs.cpp": {
+		"verdict": "failed",
+		"except": {"samples": "correct"}
+	},
+	"sub_n1.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct", "n1": "correct"}
+	},
+	"sub_n2.cpp": {
+		"verdict": "incorrect",
+		"except": {"n2": "correct"}
+	},
+	"sub_samet.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct", "n1": "correct", "samet": "correct"}
+	},
+	"sub_reach.cpp": {
+		"verdict": "incorrect",
+		"except": {"reach": "correct"}
+	},
+	"sub_n8.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "n1": "correct", "n2": "correct", "n8": "correct"}
+	},
+	"sub_n2k.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "n1": "correct", "n2": "correct", "n8": "correct", "n2k": "correct"}
+	},
+	"sub_m1e6.cpp": {
+		"verdict": "failed",
+		"except": {"samples": "correct", "m1e6": "correct"}
+	},
+	"wa_neg1.cpp": {
+		"verdict": "incorrect"
+	},
+	"tle_daysim.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "m1e6": "correct"}
+	},
+	"tle_scanpos.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "m1e6": "correct"}
+	},
+	"tle_eatloop.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "m1e6": "correct"}
+	},
+	"wa_int_in.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct", "m1e6": "correct"}
+	},
+	"wa_int_days.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct", "m1e6": "correct"}
+	},
+	"wa_int_k.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct", "m1e6": "correct"}
+	},
+	"wa_zero_fail.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct"}
+	},
+	"wa_ceil_plus1.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct"}
+	},
+	"wa_first_station.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct", "n1": "correct", "samet": "correct"}
+	},
+	"wa_myopic.cpp": {
+		"verdict": "incorrect",
+		"except": {"n1": "correct", "samet": "correct"}
+	},
+	"wa_noleftover.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct"}
 	}
 }

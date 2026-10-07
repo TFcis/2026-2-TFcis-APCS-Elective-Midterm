@@ -1,0 +1,30 @@
+# pC 解法 x 子任務 結果
+
+（括號為該子任務最大執行時間；`!!` 表示與 solutions.json 預期不符）
+
+| solution | samples | n1 | n2 | samet | reach | n8 | n2k | m1e6 | full |
+|---|---|---|---|---|---|---|---|---|---|
+| correct.cpp | AC (0.03s) | AC (0.04s) | AC (0.04s) | AC (0.12s) | AC (0.15s) | AC (0.07s) | AC (0.09s) | AC (0.14s) | AC (0.13s) |
+| alt_heap.cpp | AC (0.02s) | AC (0.02s) | AC (0.06s) | AC (0.15s) | AC (0.13s) | AC (0.03s) | AC (0.03s) | AC (0.10s) | AC (0.16s) |
+| brute_bfs.cpp | AC (0.02s) | RE/TLE (3.00s) | RE/TLE (3.00s) | RE/TLE (3.00s) | RE/TLE (3.00s) | RE (0.06s) | RE/TLE (3.00s) | TLE (3.00s) | RE/TLE (3.00s) |
+| sub_n1.cpp | AC (0.02s) | AC (0.07s) | WA (0.03s) | WA (0.11s) | WA (0.14s) | WA (0.05s) | WA (0.07s) | WA (0.10s) | WA (0.11s) |
+| sub_n2.cpp | WA (0.03s) | WA (0.05s) | AC (0.02s) | WA (0.03s) | WA (0.03s) | WA (0.04s) | WA (0.03s) | WA (0.04s) | WA (0.04s) |
+| sub_samet.cpp | AC (0.02s) | AC (0.02s) | WA (0.13s) | AC (0.13s) | WA (0.07s) | WA (0.02s) | WA (0.07s) | WA (0.07s) | WA (0.32s) |
+| sub_reach.cpp | WA (0.02s) | WA (0.03s) | WA (0.03s) | WA (0.09s) | AC (0.09s) | WA (0.07s) | WA (0.03s) | WA (0.11s) | WA (0.17s) |
+| sub_n8.cpp | AC (0.02s) | AC (0.07s) | AC (0.04s) | TLE (3.00s) | TLE (3.00s) | AC (0.07s) | TLE (3.00s) | TLE (3.01s) | TLE (3.00s) |
+| sub_n2k.cpp | AC (0.04s) | AC (0.11s) | AC (0.03s) | TLE (3.00s) | TLE (3.00s) | AC (0.02s) | AC (0.07s) | TLE (3.00s) | TLE (3.00s) |
+| sub_m1e6.cpp | AC (0.02s) | RE/TLE (3.00s) | RE (0.07s) | RE (0.13s) | RE (0.13s) | RE (0.08s) | RE (0.03s) | AC (0.26s) | RE/TLE (3.00s) |
+| wa_neg1.cpp | WA (0.02s) | WA (0.08s) | WA (0.03s) | WA (0.03s) | WA (0.02s) | WA (0.02s) | WA (0.03s) | WA (0.02s) | WA (0.06s) |
+| tle_daysim.cpp | AC (0.02s) | TLE (3.00s) | TLE (3.01s) | TLE (3.01s) | TLE (3.00s) | TLE (3.00s) | TLE (3.00s) | AC (0.10s) | TLE (3.00s) |
+| tle_scanpos.cpp | AC (0.02s) | TLE (3.00s) | TLE (3.00s) | TLE (3.00s) | TLE (3.00s) | TLE (3.00s) | TLE (3.00s) | AC (0.16s) | TLE (3.00s) |
+| tle_eatloop.cpp | AC (0.02s) | TLE (3.00s) | TLE (3.01s) | TLE (3.00s) | TLE (3.00s) | TLE (3.00s) | TLE (3.00s) | AC (0.13s) | TLE (3.00s) |
+| wa_int_in.cpp | AC (0.03s) | RE/WA (0.04s) | RE/WA (0.10s) | RE/WA (0.11s) | RE/WA (0.06s) | RE/WA (0.04s) | RE/WA (0.03s) | AC (0.07s) | RE/WA (0.13s) |
+| wa_int_days.cpp | AC (0.02s) | WA (0.08s) | WA (0.02s) | WA (0.14s) | WA (0.10s) | WA (0.10s) | WA (0.14s) | AC (0.12s) | WA (0.09s) |
+| wa_int_k.cpp | AC (0.02s) | WA (0.02s) | WA (0.03s) | WA (0.09s) | WA (0.13s) | WA (0.17s) | WA (0.07s) | AC (0.13s) | WA (0.17s) |
+| wa_zero_fail.cpp | AC (0.02s) | WA (0.03s) | WA (0.06s) | WA (0.11s) | WA (0.17s) | WA (0.09s) | WA (0.09s) | WA (0.14s) | WA (0.15s) |
+| wa_ceil_plus1.cpp | AC (0.07s) | WA (0.03s) | WA (0.04s) | WA (0.12s) | WA (0.12s) | WA (0.03s) | WA (0.09s) | WA (0.14s) | WA (0.10s) |
+| wa_first_station.cpp | AC (0.02s) | AC (0.03s) | WA (0.05s) | AC (0.13s) | WA (0.12s) | WA (0.02s) | WA (0.06s) | WA (0.09s) | WA (0.18s) |
+| wa_myopic.cpp | WA (0.02s) | AC (0.05s) | WA (0.03s) | AC (0.14s) | WA (0.12s) | WA (0.03s) | WA (0.08s) | WA (0.11s) | WA (0.17s) |
+| wa_noleftover.cpp | AC (0.02s) | WA (0.10s) | WA (0.05s) | WA (0.16s) | WA (0.18s) | WA (0.03s) | WA (0.03s) | WA (0.10s) | WA (0.13s) |
+
+## 與預期不符

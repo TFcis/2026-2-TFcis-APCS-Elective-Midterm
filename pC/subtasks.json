@@ -2,6 +2,9 @@
     "global_validators": [
         "validator.cpp"
     ],
+    "subtask_sensitive_validators": [
+        "validator.cpp {subtask}"
+    ],
     "subtasks": {
         "samples": {
             "index": 0,
@@ -9,9 +12,51 @@
             "text": "範例輸入輸出",
             "validators": []
         },
-        "full": {
+        "n1": {
             "index": 1,
-            "score": 100,
+            "score": 10,
+            "text": "$n = 1$",
+            "validators": []
+        },
+        "n2": {
+            "index": 2,
+            "score": 10,
+            "text": "$n = 2$",
+            "validators": []
+        },
+        "samet": {
+            "index": 3,
+            "score": 10,
+            "text": "每家店的 $t$ 皆相同",
+            "validators": []
+        },
+        "reach": {
+            "index": 4,
+            "score": 15,
+            "text": "保證托爾一定能走回家",
+            "validators": []
+        },
+        "n8": {
+            "index": 5,
+            "score": 15,
+            "text": "$n \\leq 8$",
+            "validators": []
+        },
+        "n2k": {
+            "index": 6,
+            "score": 15,
+            "text": "$n \\leq 2000$",
+            "validators": []
+        },
+        "m1e6": {
+            "index": 7,
+            "score": 15,
+            "text": "$m \\leq 10^6$",
+            "validators": []
+        },
+        "full": {
+            "index": 8,
+            "score": 10,
             "text": "無額外限制",
             "validators": []
         }
