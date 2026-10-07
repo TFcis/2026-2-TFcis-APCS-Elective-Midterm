@@ -1,5 +1,58 @@
 {
 	"correct.cpp": {
 		"verdict": "model_solution"
+	},
+	"alt_bitset.cpp": {
+		"verdict": "correct"
+	},
+	"brute_k.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "m1": "correct", "n1": "correct", "ale": "correct", "n2k": "correct", "m20": "correct"}
+	},
+	"sub_m1.cpp": {
+		"verdict": "incorrect",
+		"except": {"m1": "correct"}
+	},
+	"sub_n1.cpp": {
+		"verdict": "incorrect",
+		"except": {"n1": "correct"}
+	},
+	"sub_ale.cpp": {
+		"verdict": "incorrect",
+		"except": {"ale": "correct"}
+	},
+	"sub_n2k.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "m1": "correct", "n1": "correct", "n2k": "correct", "m20": "correct"}
+	},
+	"sub_m20.cpp": {
+		"verdict": "time_limit",
+		"except": {"samples": "correct", "m1": "correct", "n1": "correct", "m20": "correct"}
+	},
+	"re_array_fixed.cpp": {
+		"verdict": "runtime_error"
+	},
+	"re_array_adapt.cpp": {
+		"verdict": "runtime_error",
+		"except": {"samples": "correct", "ale": "correct"}
+	},
+	"wa_neg1.cpp": {
+		"verdict": "incorrect"
+	},
+	"wa_k1.cpp": {
+		"except": {"samples": "correct"},
+		"verdict": "incorrect"
+	},
+	"wa_off1.cpp": {
+		"except": {"m1": "correct"},
+		"verdict": "incorrect"
+	},
+	"wa_prefix.cpp": {
+		"verdict": "incorrect",
+		"except": {"samples": "correct", "m1": "correct", "n1": "correct"}
+	},
+	"wa_noend.cpp": {
+		"verdict": "incorrect",
+		"except": {"m1": "incorrect"}
 	}
 }

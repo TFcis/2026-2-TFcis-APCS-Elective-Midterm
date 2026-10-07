@@ -2,6 +2,9 @@
     "global_validators": [
         "validator.cpp"
     ],
+    "subtask_sensitive_validators": [
+        "validator.cpp {subtask}"
+    ],
     "subtasks": {
         "samples": {
             "index": 0,
@@ -9,9 +12,39 @@
             "text": "範例輸入輸出",
             "validators": []
         },
-        "full": {
+        "m1": {
             "index": 1,
-            "score": 100,
+            "score": 15,
+            "text": "$m = 1$",
+            "validators": []
+        },
+        "n1": {
+            "index": 2,
+            "score": 15,
+            "text": "$n = 1$",
+            "validators": []
+        },
+        "ale": {
+            "index": 3,
+            "score": 15,
+            "text": "$A_i \\leq m$",
+            "validators": []
+        },
+        "n2k": {
+            "index": 4,
+            "score": 20,
+            "text": "$n \\leq 2{,}000$",
+            "validators": []
+        },
+        "m20": {
+            "index": 5,
+            "score": 20,
+            "text": "$m \\leq 20$",
+            "validators": []
+        },
+        "full": {
+            "index": 6,
+            "score": 15,
             "text": "無額外限制",
             "validators": []
         }

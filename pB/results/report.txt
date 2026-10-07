@@ -1,0 +1,31 @@
+# pB 解法 x 子任務 結果
+
+（括號為該子任務最大執行時間；`!!` 表示與 solutions.json 預期不符）
+
+| solution | samples | m1 | n1 | ale | n2k | m20 | full |
+|---|---|---|---|---|---|---|---|
+| correct.cpp | AC (0.06s) | AC (0.09s) | AC (0.07s) | AC (0.07s) | AC (0.05s) | AC (0.05s) | AC (0.09s) |
+| alt_bitset.cpp | AC (0.02s) | AC (0.04s) | AC (0.07s) | AC (0.04s) | AC (0.03s) | AC (0.07s) | AC (0.07s) |
+| brute_k.cpp | AC (0.03s) | AC (0.05s) | AC (0.03s) | AC (0.35s) | AC (0.03s) | AC (0.10s) | AC (0.35s) !! |
+| sub_m1.cpp | WA (0.05s) | AC (0.07s) | WA (0.08s) | WA (0.06s) | WA (0.06s) | WA (0.10s) | WA (0.11s) |
+| sub_n1.cpp | WA (0.02s) | WA (0.06s) | AC (0.03s) | WA (0.04s) | WA (0.03s) | WA (0.07s) | WA (0.07s) |
+| sub_ale.cpp | WA (0.02s) | RE/WA (0.04s) | RE (0.04s) | AC (0.05s) | RE (0.08s) | RE (0.05s) | RE/WA (0.09s) |
+| sub_n2k.cpp | AC (0.03s) | AC (0.14s) | AC (0.03s) | AC (0.65s) !! | AC (0.09s) | AC (0.07s) | AC (0.67s) !! |
+| sub_m20.cpp | AC (0.03s) | AC (0.05s) | AC (0.03s) | TLE (3.00s) | AC (0.93s) !! | AC (0.12s) | TLE (3.00s) |
+| re_array_fixed.cpp | TLE (2.96s) | TLE (2.59s) | TLE (2.58s) | TLE (2.58s) | TLE (2.88s) | TLE (2.59s) | TLE (3.00s) |
+| re_array_adapt.cpp | AC (0.07s) | TLE (2.78s) | TLE (2.52s) | AC (0.12s) | TLE (2.85s) | TLE (2.83s) | TLE (3.00s) |
+| wa_neg1.cpp | WA (0.02s) | WA (0.03s) | WA (0.05s) | WA (0.03s) | WA (0.16s) | WA (0.03s) | WA (0.19s) |
+| wa_k1.cpp | AC (0.03s) !! | WA (0.10s) | WA (0.03s) | WA (0.09s) | WA (0.07s) | WA (0.10s) | WA (0.19s) |
+| wa_off1.cpp | WA (0.04s) | AC (0.09s) !! | WA (0.13s) | WA (0.08s) | WA (0.09s) | WA (0.05s) | WA (0.17s) |
+| wa_prefix.cpp | AC (0.02s) !! | AC (0.09s) | AC (0.03s) | WA (0.04s) | WA (0.03s) | WA (0.07s) | WA (0.10s) |
+| wa_noend.cpp | WA (0.03s) | WA (0.04s) !! | WA (0.03s) | WA (0.12s) | WA (0.02s) | WA (0.06s) | WA (0.12s) |
+
+## 與預期不符
+- brute_k.cpp @ full：預期 time_limit，實際 AC
+- sub_n2k.cpp @ ale：預期 time_limit，實際 AC
+- sub_n2k.cpp @ full：預期 time_limit，實際 AC
+- sub_m20.cpp @ n2k：預期 time_limit，實際 AC
+- wa_k1.cpp @ samples：預期 incorrect，實際 AC
+- wa_off1.cpp @ m1：預期 incorrect，實際 AC
+- wa_prefix.cpp @ samples：預期 incorrect，實際 AC
+- wa_noend.cpp @ m1：預期 correct，實際 WA
