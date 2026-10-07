@@ -26,8 +26,12 @@
 
 ## 輸入
 輸入第一行有兩個正整數 $n$ 和 $m$ 分別代表序列 $A$ 和 $B$ 的長度。
+
 第二行有 $n$ 個正整數，第 $i$ 個正整數代表 $A_i$。
+
 第三行為長度 $m$ 的字串，僅包含 `0` 和 `1` 兩種字元，第 $i$ 個字元代表 $B_i$。
+
+同一行的數字之間以恰 $1$ 個空白分隔。
 
 ## 輸出
 輸出所求 $k$，若無解則改為輸出 $-1$。
@@ -35,16 +39,10 @@
 ## 輸入限制
  - $1\leq n\leq 2\times 10^5$
  - $1\leq m\leq 2{,}000$
- - $1\leq A_i\leq 10^9$
+ - $1\leq A_i\leq 10^9$ $(1\leq i\leq n)$
 
 ## 子任務
 \subtasks
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=3in]{title2.jpg}
-\caption{沙耶之歌}
-\end{figure}
 
 \clearpage
 
@@ -65,3 +63,9 @@
 
 ## 範例輸出三
 \testfile{0-03.out}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=3.3in]{title2.jpg}
+\caption{沙耶之歌}
+\end{figure}
