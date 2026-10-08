@@ -79,3 +79,9 @@
 
 ## 範例輸出三
 \testfile{0-03.out}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=5in]{title5.jpg}
+\caption{鳴潮}
+\end{figure}
