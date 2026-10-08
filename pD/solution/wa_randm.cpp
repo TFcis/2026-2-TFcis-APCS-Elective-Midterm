@@ -1,13 +1,20 @@
-// 隨機化／啟發式：認為「答案不太可能剛好落在奇怪的長度」，只試 m = 1..300、m = n，
-// 以及固定種子隨機抽出的 3000 個長度（由大到小），其餘長度不檢查。通常在答案為 n 或 -1 時能蒙對。
+// 隨機化／啟發式：認為「可行的長度不會剛好落在奇怪的位置」，只檢查 m = 1..300、m = ceil(n/2)，
+// 以及固定種子隨機抽出的 3000 個長度，其餘長度不檢查。小 n 時幾乎全部都有檢查到。
 #include <bits/stdc++.h>
 using namespace std;
+
+static void emit(const vector<int>& res) {
+	cout << res.size() << '\n';
+	for (size_t i = 0; i < res.size(); i++) cout << (i ? " " : "") << res[i];
+	cout << '\n';
+}
 
 int main() {
 	ios::sync_with_stdio(false);
 	cin.tie(nullptr);
 	int n, k;
 	cin >> n >> k;
+	int cap = (n + 1) / 2;
 	int w = k + 1;
 	vector<int> pre((size_t)(n + 1) * w, 0);
 	for (int i = 0; i < n; i++) {
@@ -17,13 +24,13 @@ int main() {
 		pre[(size_t)(i + 1) * w + a]++;
 	}
 	auto cnt = [&](int l, int r, int c) { return pre[(size_t)r * w + c] - pre[(size_t)l * w + c]; };
-	vector<int> score(w);
+	vector<int> res, score(w);
 	vector<int> cand;
-	for (int m = 1; m <= min(n, 300); m++) cand.push_back(m);
-	cand.push_back(n);
+	for (int m = 1; m <= min(cap, 300); m++) cand.push_back(m);
+	cand.push_back(cap);
 	mt19937 rng(20240229);
-	for (int i = 0; i < 3000; i++) cand.push_back(rng() % n + 1);
-	sort(cand.begin(), cand.end(), greater<int>());
+	for (int i = 0; i < 3000; i++) cand.push_back(rng() % cap + 1);
+	sort(cand.begin(), cand.end());
 	cand.erase(unique(cand.begin(), cand.end()), cand.end());
 	for (int m : cand) {
 		fill(score.begin(), score.end(), 0);
@@ -41,11 +48,8 @@ int main() {
 		bool ok = true;
 		for (int c = 2; c <= k; c++)
 			if (score[c] >= score[1]) ok = false;
-		if (ok) {
-			cout << m << '\n';
-			return 0;
-		}
+		if (ok) res.push_back(m);
 	}
-	cout << -1 << '\n';
+	emit(res);
 	return 0;
 }

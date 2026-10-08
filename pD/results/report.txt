@@ -4,24 +4,28 @@
 
 | solution | samples | k2n100 | k8 | novoid | n1000 | full |
 |---|---|---|---|---|---|---|
-| correct.cpp | AC (0.04s) | AC (0.06s) | AC (0.06s) | AC (0.24s) | AC (0.06s) | AC (0.25s) |
-| alt_brute.cpp | AC (0.03s) | AC (0.03s) | TLE (3.00s) | TLE (3.00s) | AC (0.05s) | TLE (3.00s) |
-| sub_k2n100.cpp | WA (0.03s) | AC (0.04s) | TLE/WA (3.01s) | TLE/WA (3.00s) | WA (0.04s) | TLE/WA (3.00s) |
-| sub_k8.cpp | AC (0.03s) | AC (0.03s) | AC (0.16s) | TLE (3.00s) | AC (0.04s) | TLE (3.00s) |
-| sub_novoid.cpp | WA (0.04s) | WA (0.05s) | WA (0.09s) | AC (0.21s) | WA (0.05s) | WA (0.20s) |
-| sub_n1000.cpp | AC (0.02s) | AC (0.03s) | TLE (3.00s) | TLE (3.00s) | AC (0.14s) | TLE (3.00s) |
-| tle_layout.cpp | AC (0.05s) | AC (0.04s) | AC (0.05s) | AC (0.67s) | AC (0.04s) | AC (0.69s) |
-| wa_void_skip.cpp | WA (0.03s) | WA (0.03s) | WA (0.06s) | AC (0.21s) | WA (0.08s) | WA (0.20s) |
-| wa_third.cpp | WA (0.06s) | WA (0.06s) | WA (0.06s) | WA (0.11s) | WA (0.06s) | WA (0.06s) |
-| wa_regtie.cpp | WA (0.04s) | WA (0.13s) | WA (0.13s) | WA (0.16s) | WA (0.13s) | WA (0.10s) |
-| wa_scoretie.cpp | WA (0.02s) | WA (0.10s) | WA (0.10s) | WA (0.20s) | WA (0.10s) | WA (0.10s) |
-| wa_total_third.cpp | WA (0.02s) | WA (0.03s) | WA (0.03s) | WA (0.05s) | WA (0.08s) | WA (0.08s) |
-| wa_most.cpp | WA (0.02s) | WA (0.04s) | WA (0.04s) | WA (0.04s) | WA (0.04s) | WA (0.08s) |
-| wa_minm.cpp | AC (0.02s) | WA (0.02s) | WA (0.04s) | WA (0.21s) | WA (0.05s) | WA (0.20s) |
-| wa_maxscore.cpp | AC (0.02s) | WA (0.09s) | WA (0.11s) | WA (0.30s) | WA (0.09s) | WA (0.24s) |
-| wa_droplast.cpp | AC (0.02s) | WA (0.08s) | WA (0.08s) | WA (0.22s) | WA (0.08s) | WA (0.19s) |
-| wa_divisor.cpp | AC (0.02s) | WA (0.07s) | WA (0.14s) | WA (0.11s) | WA (0.13s) | WA (0.15s) |
-| wa_mergelast.cpp | AC (0.03s) | WA (0.19s) | WA (0.19s) | WA (0.20s) | WA (0.19s) | WA (0.19s) |
-| wa_randm.cpp | AC (0.02s) | AC (0.03s) | WA (0.08s) | WA (0.12s) | WA (0.15s) | WA (0.13s) |
+| correct.cpp | AC (0.02s) | AC (0.08s) | AC (0.08s) | AC (0.22s) | AC (0.17s) | AC (0.29s) |
+| alt_brute.cpp | AC (0.03s) | AC (0.13s) | TLE (3.00s) | TLE (3.00s) | AC (0.13s) | TLE (3.02s) |
+| sub_k2n100.cpp | WA (0.02s) | AC (0.03s) | TLE/WA (2.26s) | TLE/WA (2.31s) | WA (0.10s) | TLE/WA (2.33s) |
+| sub_k8.cpp | AC (0.02s) | AC (0.03s) | AC (0.65s) | TLE (3.00s) | AC (0.06s) | TLE (3.03s) |
+| sub_novoid.cpp | WA (0.03s) | WA (0.02s) | WA (0.05s) | AC (0.30s) | WA (0.07s) | WA (0.27s) |
+| sub_n1000.cpp | AC (0.04s) | AC (0.10s) | TLE (3.00s) | TLE (3.00s) | AC (0.10s) | TLE (3.02s) |
+| tle_layout.cpp | AC (0.03s) | AC (0.02s) | AC (0.11s) | AC (0.74s) | AC (0.05s) | AC (0.59s) |
+| wa_void_skip.cpp | WA (0.02s) | WA (0.02s) | WA (0.29s) | AC (0.21s) | WA (0.09s) | WA (0.22s) |
+| wa_third.cpp | WA (0.02s) | WA (0.03s) | WA (0.03s) | WA (0.07s) | WA (0.03s) | WA (0.12s) |
+| wa_regtie.cpp | WA (0.08s) | WA (0.07s) | WA (0.07s) | WA (0.20s) | WA (0.07s) | WA (0.17s) |
+| wa_scoretie.cpp | WA (0.02s) | WA (0.08s) | WA (0.15s) | WA (0.19s) | WA (0.09s) | WA (0.19s) |
+| wa_total_third.cpp | WA (0.02s) | WA (0.06s) | WA (0.06s) | WA (0.04s) | WA (0.08s) | WA (0.17s) |
+| wa_most.cpp | WA (0.02s) | WA (0.05s) | WA (0.05s) | WA (0.10s) | WA (0.06s) | WA (0.09s) |
+| wa_onlyfirst.cpp | WA (0.03s) | WA (0.02s) | WA (0.08s) | WA (0.26s) | WA (0.03s) | WA (0.20s) |
+| wa_onlymax.cpp | WA (0.03s) | WA (0.09s) | WA (0.09s) | WA (0.18s) | WA (0.11s) | WA (0.20s) |
+| wa_desc.cpp | WA (0.02s) | WA (0.05s) | WA (0.08s) | WA (0.22s) | WA (0.05s) | WA (0.24s) |
+| wa_nocount.cpp | WA (0.08s) | WA (0.02s) | WA (0.05s) | WA (0.30s) | WA (0.06s) | WA (0.25s) |
+| wa_droplast.cpp | AC (0.02s) | WA (0.04s) | WA (0.04s) | WA (0.20s) | WA (0.09s) | WA (0.30s) |
+| wa_divisor.cpp | AC (0.03s) | WA (0.03s) | WA (0.03s) | WA (0.09s) | WA (0.03s) | WA (0.14s) |
+| wa_mergelast.cpp | AC (0.02s) | WA (0.02s) | WA (0.06s) | WA (0.20s) | WA (0.03s) | WA (0.27s) |
+| wa_cap_n.cpp | WA (0.02s) | WA (0.04s) | WA (0.16s) | WA (0.21s) | WA (0.10s) | WA (0.35s) |
+| wa_cap_floor.cpp | AC (0.02s) | WA (0.03s) | WA (0.20s) | WA (0.19s) | WA (0.03s) | WA (0.24s) |
+| wa_randm.cpp | AC (0.02s) | AC (0.03s) | WA (0.05s) | WA (0.13s) | AC (0.04s) | WA (0.22s) |
 
 ## 與預期不符

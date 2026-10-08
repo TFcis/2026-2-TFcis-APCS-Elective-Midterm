@@ -63,17 +63,17 @@
 	"wa_most.cpp": {
 		"verdict": "incorrect"
 	},
-	"wa_minm.cpp": {
-		"verdict": "incorrect",
-		"except": {
-			"samples": "correct"
-		}
+	"wa_onlyfirst.cpp": {
+		"verdict": "incorrect"
 	},
-	"wa_maxscore.cpp": {
-		"verdict": "incorrect",
-		"except": {
-			"samples": "correct"
-		}
+	"wa_onlymax.cpp": {
+		"verdict": "incorrect"
+	},
+	"wa_desc.cpp": {
+		"verdict": "incorrect"
+	},
+	"wa_nocount.cpp": {
+		"verdict": "incorrect"
 	},
 	"wa_droplast.cpp": {
 		"verdict": "incorrect",
@@ -93,11 +93,21 @@
 			"samples": "correct"
 		}
 	},
+	"wa_cap_n.cpp": {
+		"verdict": "incorrect"
+	},
+	"wa_cap_floor.cpp": {
+		"verdict": "incorrect",
+		"except": {
+			"samples": "correct"
+		}
+	},
 	"wa_randm.cpp": {
 		"verdict": "incorrect",
 		"except": {
 			"samples": "correct",
-			"k2n100": "correct"
+			"k2n100": "correct",
+			"n1000": "correct"
 		}
 	}
 }

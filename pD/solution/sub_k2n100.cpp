@@ -3,14 +3,20 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+static void emit(const vector<int>& res) {
+	cout << res.size() << '\n';
+	for (size_t i = 0; i < res.size(); i++) cout << (i ? " " : "") << res[i];
+	cout << '\n';
+}
+
 int main() {
 	ios::sync_with_stdio(false);
 	cin.tie(nullptr);
 	int n, k;
 	cin >> n >> k;
-	vector<int> a(n);
+	vector<int> a(n), res;
 	for (auto& x : a) cin >> x;
-	for (int m = n; m >= 1; m--) {
+	for (int m = 1; m <= (n + 1) / 2; m++) {
 		int s1 = 0, s2 = 0;
 		for (int l = 0; l < n; l += m) {
 			int c1 = 0, c2 = 0;
@@ -18,11 +24,8 @@ int main() {
 			if (c1 > c2) s1++;
 			else if (c2 > c1) s2++;
 		}
-		if (s1 > s2) {
-			cout << m << '\n';
-			return 0;
-		}
+		if (s1 > s2) res.push_back(m);
 	}
-	cout << -1 << '\n';
+	emit(res);
 	return 0;
 }

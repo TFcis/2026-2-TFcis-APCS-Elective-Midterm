@@ -4,6 +4,12 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+static void emit(const vector<int>& res) {
+	cout << res.size() << '\n';
+	for (size_t i = 0; i < res.size(); i++) cout << (i ? " " : "") << res[i];
+	cout << '\n';
+}
+
 int main() {
 	ios::sync_with_stdio(false);
 	cin.tie(nullptr);
@@ -11,8 +17,8 @@ int main() {
 	cin >> n >> k;
 	vector<int> a(n);
 	for (auto& x : a) cin >> x;
-	int answer = -1;
-	for (int m = n; m >= 1 && answer < 0; m--) {
+	vector<int> res;
+	for (int m = 1; m <= (n + 1) / 2; m++) {
 		vector<int> b = a;
 		while (b.size() % m) b.push_back(0);
 		map<int, int> score;
@@ -28,12 +34,11 @@ int main() {
 			if (who.size() == 1) score[who[0]]++;
 		}
 		int s1 = score.count(1) ? score[1] : 0;
-		bool ok = true;
+		bool ok = s1 > 0;
 		for (auto& p : score)
 			if (p.first != 1 && p.second >= s1) ok = false;
-		if (s1 == 0) ok = false;
-		if (ok) answer = m;
+		if (ok) res.push_back(m);
 	}
-	cout << answer << '\n';
+	emit(res);
 	return 0;
 }

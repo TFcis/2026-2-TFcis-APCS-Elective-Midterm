@@ -1,7 +1,13 @@
 // 常數過大：前綴和以「候選人為主」存成 pre[c][i]，每個區間查 k 次、每次都落在不同的陣列，cache miss 嚴重。
-// 演算法與預期解相同、答案正確，但 k 大且需要掃很多區間時超時。
+// 演算法與預期解相同、答案正確，但 k 大且需要掃很多區間時較慢。
 #include <bits/stdc++.h>
 using namespace std;
+
+static void emit(const vector<int>& res) {
+	cout << res.size() << '\n';
+	for (size_t i = 0; i < res.size(); i++) cout << (i ? " " : "") << res[i];
+	cout << '\n';
+}
 
 int main() {
 	ios::sync_with_stdio(false);
@@ -14,8 +20,8 @@ int main() {
 		cin >> a;
 		for (int c = 0; c <= k; c++) pre[c][i + 1] = pre[c][i] + (c == a);
 	}
-	vector<int> score(k + 1);
-	for (int m = n; m >= 1; m--) {
+	vector<int> res, score(k + 1);
+	for (int m = 1; m <= (n + 1) / 2; m++) {
 		fill(score.begin(), score.end(), 0);
 		for (int l = 0; l < n; l += m) {
 			int r = min(n, l + m);
@@ -31,11 +37,8 @@ int main() {
 		bool ok = true;
 		for (int c = 2; c <= k; c++)
 			if (score[c] >= score[1]) ok = false;
-		if (ok) {
-			cout << m << '\n';
-			return 0;
-		}
+		if (ok) res.push_back(m);
 	}
-	cout << -1 << '\n';
+	emit(res);
 	return 0;
 }

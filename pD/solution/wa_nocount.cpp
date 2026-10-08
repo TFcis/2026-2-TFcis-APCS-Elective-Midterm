@@ -1,12 +1,19 @@
-// 多重解時把 1 號的得分最大化：所有成立的 m 中挑 1 號得分最高者（同分取較大的 m），而不是挑最大的 m。
+// 集合正確，但沒有輸出第一行的個數 t，只輸出第二行；沒有可行 m 時什麼都不輸出。
 #include <bits/stdc++.h>
 using namespace std;
+
+static void emit(const vector<int>& res) {
+	cout << res.size() << '\n';
+	for (size_t i = 0; i < res.size(); i++) cout << (i ? " " : "") << res[i];
+	cout << '\n';
+}
 
 int main() {
 	ios::sync_with_stdio(false);
 	cin.tie(nullptr);
 	int n, k;
 	cin >> n >> k;
+	int cap = (n + 1) / 2;
 	int w = k + 1;
 	vector<int> pre((size_t)(n + 1) * w, 0);
 	for (int i = 0; i < n; i++) {
@@ -16,9 +23,8 @@ int main() {
 		pre[(size_t)(i + 1) * w + a]++;
 	}
 	auto cnt = [&](int l, int r, int c) { return pre[(size_t)r * w + c] - pre[(size_t)l * w + c]; };
-	int bestM = -1, bestS = -1;
-	vector<int> score(w);
-	for (int m = n; m >= 1; m--) {
+	vector<int> res, score(w);
+	for (int m = 1; m <= cap; m++) {
 		fill(score.begin(), score.end(), 0);
 		for (int l = 0; l < n; l += m) {
 			int r = min(n, l + m);
@@ -34,8 +40,9 @@ int main() {
 		bool ok = true;
 		for (int c = 2; c <= k; c++)
 			if (score[c] >= score[1]) ok = false;
-		if (ok && score[1] > bestS) bestS = score[1], bestM = m;
+		if (ok) res.push_back(m);
 	}
-	cout << bestM << '\n';
+	for (size_t i = 0; i < res.size(); i++) cout << (i ? " " : "") << res[i];
+	cout << '\n';
 	return 0;
 }

@@ -21,9 +21,9 @@ typedef vector<int> vi;
  *         gap   : 單獨最高與次高的目標差距（>= 1；區太小或奇偶不合時自動放大）
  *         tight : 0~100，0 表示各候選人票數盡量接近（近乎平手的大區），100 表示最高者遠遠領先
  *         t1    : 同 tight，但只用於「1 號單獨最高」的區；-1 表示與 tight 相同
- *       並用內建評估器重複抽樣（上限視 n*k 縮減），直到滿足：
- *         want  : -2 不限；-1 答案必為 -1；-3 答案必不是 -1；-4 答案不是 -1 也不是 n；
- *                 -5 答案必為 n；0 答案必等於 m；>0 答案必等於 want
+ *       並用內建評估器重複抽樣（上限視 n*k 縮減），直到滿足（T = 所有可行 m 的集合，m=1 可行等價於 1 號是全局唯一最高票）：
+ *         want  : -2 不限；-1 T 為空；-3 T 非空；-7 T 非空且 m=1 不可行（1 號不是最高票卻有勝機）；
+ *                 -8 |T| >= 2；-9 |T| >= 2 且 m=1 不可行；0 T 包含 m；>0 T 包含 want
  *         vmask : 要「讓這些錯誤解法(變體)答錯」的 bitmask（變體編號見 evalv）；0 不限
  *       若抽樣上限內達不到，輸出最後一次抽樣（之後以實際執行結果檢查）。
  */
@@ -71,8 +71,8 @@ struct Mode {
 	bool mergeLast = false;
 };
 
-// 區間長度 m 是否讓 1 號當選；s1 為 1 號得分
-bool scan(const Ev& e, int m, const Mode& md, int* s1) {
+// 區間長度 m 是否讓 1 號當選
+bool scan(const Ev& e, int m, const Mode& md) {
 	vi sc(e.k + 1, 0);
 	int nreg = 0, wins = 0;
 	for (int l = 0; l < e.n; l += m) {
@@ -89,11 +89,7 @@ bool scan(const Ev& e, int m, const Mode& md, int* s1) {
 		}
 		if (r == e.n) break;
 	}
-	if (md.third) {
-		if (s1) *s1 = wins;
-		return (long long)wins * e.k > nreg;
-	}
-	if (s1) *s1 = sc[1];
+	if (md.third) return (long long)wins * e.k > nreg;
 	for (int c = md.incl0 ? 0 : 2; c <= e.k; c++) {
 		if (c == 1) continue;
 		if (md.em == 0 ? sc[1] <= sc[c] : sc[1] < sc[c]) return false;
@@ -102,16 +98,18 @@ bool scan(const Ev& e, int m, const Mode& md, int* s1) {
 }
 
 /*
- * 變體編號：
+ * 變體編號（回傳該變體會輸出的 m 集合）：
  *  0 正確解               1 廢票當候選人(得分也參與比較)   2 廢票當候選人(得分不參與)
  *  3 只看1號票數>1/k      4 區內並列取最小編號             5 得分並列也算當選
- *  6 全局票數>n/k -> n    7 全局最高票 -> n，否則 -1       8 多解取最小 m
- *  9 多解取 1 號得分最大(同分取較大 m)                     10 無視不足 m 人的最後一區
- * 11 只考慮 n 的因數      12 不足 m 人的最後一區併入前一區
+ *  6 全局票數>n/k -> 全部 m，否則空   7 全局最高票 -> 全部 m，否則空
+ *  8 只輸出最小的可行 m   9 只輸出最大的可行 m              10 無視不足 m 人的最後一區
+ * 11 只考慮 n 的因數     12 不足 m 人的最後一區併入前一區   13 m 上限誤用 n   14 m 上限誤用 floor(n/2)
+ * 15 僅輸出 m 的順序錯（集合相同，不在此評估）
  */
-int evalv(const Ev& e, int v) {
-	int n = e.n, k = e.k;
+vi evalv(const Ev& e, int v, const vi& correct) {
+	int n = e.n, k = e.k, cap = max(1, (n + 1) / 2);
 	Mode md;
+	vi res;
 	switch (v) {
 	case 0: break;
 	case 1: md.zm = 1, md.incl0 = true, md.scoreZero = true; break;
@@ -119,36 +117,38 @@ int evalv(const Ev& e, int v) {
 	case 3: md.third = true; break;
 	case 4: md.tm = 1; break;
 	case 5: md.em = 1; break;
-	case 6: return (long long)e.cnt(0, n, 1) * k > n ? n : -1;
+	case 6:
+		if ((long long)e.cnt(0, n, 1) * k > n)
+			for (int m = 1; m <= cap; m++) res.push_back(m);
+		return res;
 	case 7: {
 		int c1 = e.cnt(0, n, 1);
+		bool ok = c1 > 0;
 		for (int c = 2; c <= k; c++)
-			if (e.cnt(0, n, c) >= c1) return -1;
-		return c1 > 0 ? n : -1;
+			if (e.cnt(0, n, c) >= c1) ok = false;
+		if (ok)
+			for (int m = 1; m <= cap; m++) res.push_back(m);
+		return res;
 	}
 	case 8:
-		for (int m = 1; m <= n; m++)
-			if (scan(e, m, md, 0)) return m;
-		return -1;
-	case 9: {
-		int bm = -1, bs = -1;
-		for (int m = n; m >= 1; m--) {
-			int s1;
-			if (scan(e, m, md, &s1) && s1 > bs) bs = s1, bm = m;
-		}
-		return bm;
-	}
+		if (!correct.empty()) res.push_back(correct.front());
+		return res;
+	case 9:
+		if (!correct.empty()) res.push_back(correct.back());
+		return res;
 	case 10: md.dropLast = true; break;
 	case 11:
-		for (int m = n; m >= 1; m--)
-			if (n % m == 0 && scan(e, m, md, 0)) return m;
-		return -1;
+		for (int m = 1; m <= cap; m++)
+			if (n % m == 0 && scan(e, m, md)) res.push_back(m);
+		return res;
 	case 12: md.mergeLast = true; break;
-	default: return -2;
+	case 13: cap = n; break;
+	case 14: cap = max(1, n / 2); break;
+	default: return correct;
 	}
-	for (int m = n; m >= 1; m--)
-		if (scan(e, m, md, 0)) return m;
-	return -1;
+	for (int m = 1; m <= cap; m++)
+		if (scan(e, m, md)) res.push_back(m);
+	return res;
 }
 
 // ======================= 產生器 =======================
@@ -168,8 +168,8 @@ bool planCounts(int V, int C, bool tie, int gap, int tight, vi& cntOut) {
 			int b = tie ? a : max(a - gg, 0);
 			if (a + b > V) break;
 			long long rest = V - a - b;
-			long long cap = (long long)(C - 2) * (tie ? a : a - 1);
-			if (rest <= cap) {
+			long long capr = (long long)(C - 2) * (tie ? a : a - 1);
+			if (rest <= capr) {
 				if (lo < 0) lo = a;
 				hi = a;
 			}
@@ -276,7 +276,7 @@ int main(int argc, char* argv[]) {
 		int tries = (int)max(1.0, min(3000.0, 2e9 / units));
 		vi best;
 		bool found = false;
-		int usedTries = 0, lastAns = -2;
+		int usedTries = 0, lastT = -2;
 		for (int t = 0; t < tries; t++) {
 			usedTries = t + 1;
 			vi a = genPlant(n, k, m, R, p1, pv, pz, z, gap, tight, t1);
@@ -288,29 +288,31 @@ int main(int argc, char* argv[]) {
 			Ev e;
 			e.n = n, e.k = k, e.a = a;
 			e.build();
-			int ans = evalv(e, 0);
-			lastAns = ans;
+			vi T = evalv(e, 0, vi());
+			lastT = (int)T.size();
+			bool has1 = !T.empty() && T.front() == 1;
 			bool ok = true;
-			if (want == -1 && ans != -1) ok = false;
-			if (want == -3 && ans == -1) ok = false;
-			if (want == -4 && (ans == -1 || ans == n)) ok = false;
-			if (want == -5 && ans != n) ok = false;
-			if (want == 0 && ans != m) ok = false;
-			if (want > 0 && ans != want) ok = false;
-			for (int v = 1; ok && v < 13; v++) {
+			if (want == -1 && !T.empty()) ok = false;
+			if (want == -3 && T.empty()) ok = false;
+			if (want == -7 && (T.empty() || has1)) ok = false;
+			if (want == -8 && T.size() < 2) ok = false;
+			if (want == -9 && (T.size() < 2 || has1)) ok = false;
+			if (want == 0 && !binary_search(T.begin(), T.end(), m)) ok = false;
+			if (want > 0 && !binary_search(T.begin(), T.end(), want)) ok = false;
+			for (int v = 1; ok && v < 15; v++) {
 				if (!(vmask >> v & 1)) continue;
-				if (evalv(e, v) == ans) ok = false;
+				if (evalv(e, v, T) == T) ok = false;
 			}
 			if (ok) {
 				found = true;
 				break;
 			}
 		}
-		fprintf(stderr, "[plant] %s tries=%d ans=%d\n", found ? "OK" : "NOTFOUND", usedTries, lastAns);
+		fprintf(stderr, "[plant] %s tries=%d |T|=%d\n", found ? "OK" : "NOTFOUND", usedTries, lastT);
 		// 環境變數 HUNT_LOG 指向檔案時，另外記錄每個 plant 測資的篩選結果（供人工檢查，不影響輸出）
 		if (const char* hl = getenv("HUNT_LOG")) {
 			if (FILE* f = fopen(hl, "a")) {
-				fprintf(f, "%s tries=%d ans=%d |", found ? "OK      " : "NOTFOUND", usedTries, lastAns);
+				fprintf(f, "%s tries=%d |T|=%d |", found ? "OK      " : "NOTFOUND", usedTries, lastT);
 				for (int i = 1; i < argc; i++) fprintf(f, " %s", argv[i]);
 				fprintf(f, "\n");
 				fclose(f);
