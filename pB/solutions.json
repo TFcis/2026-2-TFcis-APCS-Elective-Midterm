@@ -7,7 +7,7 @@
 	},
 	"brute_k.cpp": {
 		"verdict": "time_limit",
-		"except": {"samples": "correct", "m1": "correct", "n1": "correct", "ale": "correct", "n2k": "correct", "m20": "correct"}
+		"except": {"samples": "correct", "m1": "correct", "n1": "correct", "n2k": "correct", "m20": "correct"}
 	},
 	"sub_m1.cpp": {
 		"verdict": "incorrect",

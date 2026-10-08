@@ -3,8 +3,8 @@
 #include <vector>
 using namespace std;
 
-const int MAXN = 200000;
-const int MAXM = 2000;
+const int MAXN = 500000;
+const int MAXM = 5000;
 const int MAXA = 1000000000;
 
 // 子任務 n2k 的 n 上限、m20 的 m 上限

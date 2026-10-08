@@ -4,7 +4,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-static char seen[2005];
+static char seen[5005];
 
 int main() {
 	ios::sync_with_stdio(false);

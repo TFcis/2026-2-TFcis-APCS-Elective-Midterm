@@ -16,7 +16,7 @@ int main() {
 	}
 	string b;
 	cin >> b;
-	bitset<4000> b2, ok;
+	bitset<10000> b2, ok;
 	for (int i = 0; i < 2 * m; i++)
 		if (b[i % m] == '1') b2[i] = 1;
 	ok.set();

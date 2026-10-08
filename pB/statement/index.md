@@ -37,8 +37,8 @@
 輸出所求 $k$，若無解則改為輸出 $-1$。
 
 ## 輸入限制
- - $1\leq n\leq 2\times 10^5$
- - $1\leq m\leq 2{,}000$
+ - $1\leq n\leq 5\times 10^5$
+ - $1\leq m\leq 5{,}000$
  - $1\leq A_i\leq 10^9$ $(1\leq i\leq n)$
 
 ## 子任務
