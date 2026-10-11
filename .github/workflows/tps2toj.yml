@@ -73,7 +73,7 @@ jobs:
         shell: bash
         run: |
           cd ..
-          python3 tps2toj/tps2toj.py p${{ matrix.problem }} upload/p${{ matrix.problem }}
+          python3 tps2toj/tps2toj.py --compression-level=0 p${{ matrix.problem }} upload/p${{ matrix.problem }}
 
       - name: Upload
         uses: actions/upload-artifact@v4
