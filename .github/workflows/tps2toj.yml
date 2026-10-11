@@ -11,4 +11,3 @@ jobs:
     uses: tobiichi3227/tps-actions/.github/workflows/tps2toj.yml@dev
     with:
       problems: ${{ github.event.inputs.problems }}
-      runs-on: 'self-hosted'
