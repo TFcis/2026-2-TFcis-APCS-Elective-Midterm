@@ -15,6 +15,10 @@ on:
     inputs:
       problems:
         description: 'Problem labels to convert'
+    runs-on:
+      default: 'ubuntu-latest'
+      required: false
+      type: string
 
 jobs:
   pre-convert:
