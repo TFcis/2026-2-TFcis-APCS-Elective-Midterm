@@ -11,6 +11,11 @@ on:
         required: false
         type: string
 
+  workflow_dispatch:
+    inputs:
+      problems:
+        description: 'Problem labels to convert'
+
 jobs:
   pre-convert:
     runs-on: ${{ inputs.runs-on }}
