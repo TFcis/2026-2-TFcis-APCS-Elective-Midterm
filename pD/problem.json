@@ -4,7 +4,7 @@
 	"name": "Homuhomu",
 	"title": "票多的贏",
 	"memory_limit": 512,
-	"time_limit": 1.0,
+	"time_limit": 1.234,
 	"type": "Batch",
 	"description": "",
 	"tps_web_url": "",
