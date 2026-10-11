@@ -11,15 +11,6 @@ on:
         required: false
         type: string
 
-  workflow_dispatch:
-    inputs:
-      problems:
-        description: 'Problem labels to convert'
-      runs-on:
-        default: 'ubuntu-latest'
-        required: false
-        type: string
-
 jobs:
   pre-convert:
     runs-on: ${{ inputs.runs-on }}
@@ -87,6 +78,20 @@ jobs:
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
-          name: package
-          path: upload
+          name: package-p${{ matrix.problem }}
+          path: upload/*.tar.xz
+          if-no-files-found: error
 
+  merge:
+    needs: [pre-convert, convert]
+    if: needs.pre-convert.outputs.problems != '[]'
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: 3
+
+    steps:
+      - name: Merge packages
+        uses: actions/upload-artifact/merge@v4
+        with:
+          name: package
+          pattern: package-p*
+          delete-merged: true
