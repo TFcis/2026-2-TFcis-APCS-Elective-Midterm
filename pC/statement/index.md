@@ -64,3 +64,9 @@
 
 ## 範例輸出三
 \testfile{0-03.out}
+
+## 範例輸入四
+\testfile{0-04.in}
+
+## 範例輸出四
+\testfile{0-04.out}
